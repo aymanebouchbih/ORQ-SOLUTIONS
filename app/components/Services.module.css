@@ -1,0 +1,60 @@
+.choices {
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:calc((100% - 36px)/4);
+  gap:12px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+}
+.choices button {
+  scroll-snap-align:start;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  font-size:14px;
+  font-weight:700;
+  text-align:start;
+  outline-offset:-4px;
+}
+.choices svg {color:var(--blue)}
+.choices button:hover {border-color:var(--blue)}
+.choices button[aria-pressed=true] {background:var(--ink);color:white}
+.choices button[aria-pressed=true] svg {color:var(--lime)}
+.panel {
+  margin-top:18px;
+  border-radius:22px;
+  background:linear-gradient(115deg,#f6f8ff,#e9efff);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:clamp(22px,3.5vw,48px);
+  gap:6%;
+}
+.panel h3 {font-size:clamp(24px,2.3vw,34px)}
+.panel p {margin:14px 0 20px;font-size:15px}
+.example {background:white;border-radius:16px;padding:24px;box-shadow:0 12px 36px #1229680b}
+.example p {margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+.flow {display:grid;grid-template-columns:repeat(3,1fr)}
+.flow span {position:relative;display:grid;justify-items:center;gap:8px;font-size:12px;font-weight:700}
+.flow span+span:before {content:'';position:absolute;top:22px;width:calc(100% - 54px);inset-inline-end:calc(50% + 27px);border-top:1px dashed #92a6eb}
+.flow svg {box-sizing:content-box;padding:11px;border-radius:14px;color:var(--blue);background:#edf1ff}
+.flow span:last-child svg {color:var(--ink);background:var(--lime)}
+@media(max-width:1120px){.choices{grid-auto-columns:calc((100% - 24px)/3)}}
+@media(max-width:900px){.choices{grid-auto-columns:calc((100% - 12px)/2)}.panel{grid-template-columns:1fr;gap:22px}}
+@media(max-width:640px){
+  .choices{grid-auto-columns:100%}
+  .choices button{justify-content:center;padding:14px 8px;font-size:13px}
+  .panel,.example{padding:16px}
+  .flow span{font-size:clamp(9px,2.6vw,12px)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .choices{scroll-behavior:smooth}
+  .flow span{animation:reveal .38s ease-out backwards}
+  .flow span:nth-child(2){animation-delay:.12s}
+  .flow span:nth-child(3){animation-delay:.24s}
+}
+@keyframes reveal{from{opacity:0;transform:translateY(6px)}}

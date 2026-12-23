@@ -1,0 +1,1 @@
+@media(pointer:fine){html,body,body *{cursor:url('/icons/cursor-pointer.svg') 20 20,auto}a,button,[role=button],select,label[for]{cursor:url('/icons/cursor-pointer.svg') 20 20,pointer}}a:focus-visible,button:focus-visible{outline:2px solid #4968ff;outline-offset:4px;border-radius:5px}

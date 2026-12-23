@@ -1,0 +1,34 @@
+.language-icons {display:flex;align-items:center;order:2}
+.language-icons button {
+  display:grid;place-items:center;width:38px;height:42px;padding:0;border-radius:50%;
+}
+.language-icons svg {border-radius:50%;box-shadow:0 0 0 1px #10172b18}
+.language-icons button:hover svg {outline:2px solid var(--line);outline-offset:2px}
+.language-icons button[aria-pressed=true] svg {outline:2px solid var(--ink);outline-offset:2px}
+.language-icons button:focus-visible {outline:2px solid var(--blue)}
+.bar nav {gap:clamp(12px,1.5vw,24px)}
+@media(max-width:1120px){
+  .language-icons{order:0;margin-inline-start:auto}
+  .bar nav.open{gap:0}
+}
+@media(max-width:420px){
+  .bar{gap:4px}
+  header .brand{width:clamp(116px,40vw,156px)}
+  .language-icons button{width:33px;height:38px}
+  .language-icons svg{width:21px;height:21px}
+  .bar .menu{width:38px;padding:0}
+}
+[dir=rtl] body {font-family:Tahoma,Arial,sans-serif}
+[dir=rtl] :is(h1,h2,h3,.label,small,footer strong,.hero h1,.track h3,.tiles h2,.rows h2) {letter-spacing:normal;line-height:1.4}
+[dir=rtl] .hero h1 {line-height:1.26;max-width:15ch}
+[dir=rtl] .hero em {display:block}
+[dir=rtl] .label,[dir=rtl] small,[dir=rtl] footer strong{font-size:14px}
+[dir=rtl] :is(.lucide-arrow-right,.lucide-arrow-left,.lucide-arrow-up-right){transform:scaleX(-1)}
+[dir=rtl] .carousel>button:first-child{right:auto;left:calc(100% + 10px)}
+[dir=rtl] .carousel>button:last-child{left:auto;right:calc(100% + 10px)}
+[dir=rtl] .mailbox .button{margin-left:0;margin-inline-start:auto}
+[dir=rtl] :is(.mailbox p,a[href^=mailto].inline){direction:ltr}
+[dir=rtl] button{text-align:start}
+@media(max-width:800px){[dir=rtl] .mailbox .button{margin-inline-start:0}}
+
+
